@@ -1,9 +1,21 @@
 {
-  "extends": "@docusaurus/tsconfig",
+  // The options from @docusaurus/tsconfig, minus baseUrl, which TypeScript 7
+  // removes. Without baseUrl, `paths` resolves relative to this file, so
+  // @site/* points at the repository root as Docusaurus intends. Extending the
+  // package instead inherits a baseUrl that resolves inside node_modules.
   "compilerOptions": {
-    // @docusaurus/tsconfig still sets baseUrl, which TS 6 deprecates and TS 7
-    // will remove. Silence it here until Docusaurus ships a tsconfig without it.
-    "ignoreDeprecations": "6.0"
+    "allowJs": true,
+    "esModuleInterop": true,
+    "jsx": "preserve",
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "moduleResolution": "bundler",
+    "module": "esnext",
+    "noEmit": true,
+    "paths": {
+      "@site/*": ["./*"]
+    },
+    "skipLibCheck": true
   },
   "exclude": [".docusaurus", "build"]
 }
